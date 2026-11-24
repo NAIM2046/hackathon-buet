@@ -14,7 +14,7 @@ app.use(express.json());
 const gremlinLatency = async () => {
     if (Math.random() < 0.5) {
         const delay = Math.floor(Math.random() * 5000);
-        console.log(`😈 Gremlin Attack! Delaying: ${delay}ms`);
+        console.log(`ðŸ˜ˆ Gremlin Attack! Delaying: ${delay}ms`);
         await new Promise(r => setTimeout(r, delay));
     }
 };
@@ -24,7 +24,7 @@ app.post('/update-inventory', async (req: Request, res: Response): Promise<any> 
     await gremlinLatency();
 
     const { productId, quantity, orderId } = req.body;
-    console.log(`📦 Inventory Request for: ${orderId}`);
+    console.log(`ðŸ“¦ Inventory Request for: ${orderId}`);
 
     try {
        
@@ -33,7 +33,7 @@ app.post('/update-inventory', async (req: Request, res: Response): Promise<any> 
         });
 
         if (existing) {
-            console.log(`♻️ Already Processed: ${orderId}`);
+            console.log(`â™»ï¸ Already Processed: ${orderId}`);
             return res.json({ message: "Success (Cached)", remainingStock: "CHECK_DB" });
         }
 
@@ -61,16 +61,16 @@ app.post('/update-inventory', async (req: Request, res: Response): Promise<any> 
 
       
         if (Math.random() < 0.3) {
-            console.log(`👻 CRASH after commit! (${orderId})`);
+            console.log(`ðŸ‘» CRASH after commit! (${orderId})`);
             return res.status(500).json({ error: "Simulated Crash" });
         }
 
-        console.log(`✅ Stock updated for ${orderId}`);
+        console.log(`âœ… Stock updated for ${orderId}`);
         res.json({ message: "Inventory Updated" });
 
     } catch (e: any) {
         if (e.message === "STOCK_LOW") {
-            console.log(`❌ Stock Low for ${productId}`);
+            console.log(`âŒ Stock Low for ${productId}`);
             return res.status(400).json({ error: "Insufficient Stock" });
         }
         console.error("Inventory Error:", e);
